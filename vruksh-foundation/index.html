@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VRUKSH FOUNDATION | Empathy Into Action - Animal Welfare NGO</title>
+  <meta name="description" content="Vruksh Foundation is a premier animal welfare initiative dedicated to emergency rescue, hospital medical care, community feeding, humane education, and sanctuary for every creature.">
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NAVIGATION BAR
+       ========================================================================== -->
+  <header class="vruksh-navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo" aria-label="Vruksh Foundation Homepage">
+        <div class="logo-leaf-icon">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">VRUKSH FOUNDATION</span>
+          <span class="brand-tagline">Empathy Into Action</span>
+        </div>
+      </a>
+
+      <nav class="nav-links-wrapper">
+        <ul class="nav-links">
+          <li><a href="#about" class="nav-link">About Us</a></li>
+          <li><a href="#services" class="nav-link">Our Services</a></li>
+          <li><a href="#animals" class="nav-link">Meet the Animals</a></li>
+          <li><a href="#participate" class="nav-link">Join Movement</a></li>
+          <li><a href="#impact" class="nav-link">Our Impact</a></li>
+          <li><a href="#pledgeTree" class="nav-link">Pledge Tree</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Pure Web Audio Nature Synthesizer Toggle -->
+        <button id="audioToggleBtn" class="audio-toggle-btn" aria-pressed="false" title="Toggle Sanctuary Ambient Nature Sounds">
+          <div class="audio-bars">
+            <span class="audio-bar"></span>
+            <span class="audio-bar"></span>
+            <span class="audio-bar"></span>
+            <span class="audio-bar"></span>
+          </div>
+          <span class="audio-label">Sanctuary Sounds: OFF</span>
+        </button>
+
+        <button class="btn-emergency-nav btn-sos-trigger" title="Emergency 24/7 Animal Rescue">
+          <i class="fas fa-phone-alt"></i>
+          <span>Rescue SOS</span>
+        </button>
+
+        <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SECTION: IMMERSIVE 3D FULLSCREEN SANCTUARY
+         ========================================================================== -->
+    <section id="hero" class="hero-section">
+      <!-- 3D Three.js WebGL Canvas Container -->
+      <div id="hero3DContainer" class="hero-3d-container">
+        <canvas id="hero3DCanvas"></canvas>
+      </div>
+
+      <!-- Atmospheric Gradient Mask for Text Readability -->
+      <div class="hero-overlay-gradient"></div>
+
+      <!-- Hero Story Content -->
+      <div class="hero-content">
+        <div class="hero-concept-badge">
+          <i class="fas fa-leaf"></i>
+          <span>A World Where Every Life Matters</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-accent">VRUKSH</span> FOUNDATION
+        </h1>
+
+        <p class="hero-tagline">"Empathy Into Action."</p>
+
+        <p class="hero-statement">
+          Every life deserves kindness. Every animal deserves protection. Together, we can create a world where compassion becomes action.
+        </p>
+
+        <!-- 3 Prominent Interactive Buttons -->
+        <div class="hero-cta-group">
+          <a href="#animals" class="btn btn-gold">
+            <i class="fas fa-heart"></i>
+            <span>ADOPT / FOSTER</span>
+          </a>
+
+          <a href="#participate" class="btn btn-forest">
+            <i class="fas fa-hand-holding-heart"></i>
+            <span>SUPPORT OUR MISSION</span>
+          </a>
+
+          <a href="#services" class="btn btn-outline-ivory">
+            <i class="fas fa-compass"></i>
+            <span>EXPLORE OUR WORK</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Controls Toolbar -->
+      <div class="hero-3d-toolbar">
+        <button id="explore3DModeBtn" class="btn-3d-toggle">
+          <i class="fas fa-cube"></i>
+          <span>Explore Sanctuary in 3D</span>
+        </button>
+
+        <div class="time-presets-group">
+          <span class="time-label"><i class="fas fa-sun"></i> Light:</span>
+          <button class="time-btn active" data-time="golden">Golden Hour</button>
+          <button class="time-btn" data-time="morning">Morning Dew</button>
+          <button class="time-btn" data-time="twilight">Twilight & Fireflies</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ABOUT VRUKSH FOUNDATION
+         ========================================================================== -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Who We Are</span>
+          <h2 class="section-title">Rooted in Compassion. Growing Through Kindness.</h2>
+          <p class="section-description">
+            Vruksh Foundation is an animal welfare initiative built on the belief that every living being deserves care, dignity and protection. From rescuing vulnerable animals to providing treatment, food and awareness, we strive to transform empathy into meaningful action.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Visual Image Card with Floating Milestone Badge -->
+          <div class="about-visual-wrapper">
+            <div class="about-main-image-card">
+              <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=1000&q=80" alt="Rescued Animals Receiving Compassionate Care at Vruksh Sanctuary">
+            </div>
+            <div class="about-floating-badge">
+              <div class="badge-number">100%</div>
+              <div class="badge-label">Devoted to the protection of vulnerable lives across urban & rural ecosystems.</div>
+            </div>
+          </div>
+
+          <!-- Story Text & Interactive Vision/Mission/Values Tabs -->
+          <div class="about-content-text">
+            <h3>Under the Sheltering Canopy of 'Vruksh'</h3>
+            <p class="about-lead-p">
+              Just like a mighty ancient tree ('Vruksh') extends shade, nourishment, and sanctuary without distinction, our foundation stands as an unwavering refuge for every creature in distress.
+            </p>
+            <p class="about-body-p">
+              Whether it is a paralyzed street dog struck on a highway, an abandoned cow suffering from plastic ingestion, or a dehydrated sparrow fallen in the summer heat—we do not look away. We act with urgency, veterinary precision, and endless empathy.
+            </p>
+
+            <!-- Vision / Mission / Values Tabs -->
+            <div class="vmv-tabs-container">
+              <div class="vmv-nav">
+                <button class="vmv-tab-btn active" data-target="pane-vision">Our Vision</button>
+                <button class="vmv-tab-btn" data-target="pane-mission">Our Mission</button>
+                <button class="vmv-tab-btn" data-target="pane-values">Our Values</button>
+              </div>
+
+              <div id="pane-vision" class="vmv-tab-pane active">
+                <h4>A World Where Every Life Matters</h4>
+                <p>
+                  A compassionate world where animals and humans coexist in harmony, where no creature suffers from neglect, cruelty, or starvation, and where every animal's inherent right to live with dignity is protected by law and human conscience.
+                </p>
+              </div>
+
+              <div id="pane-mission" class="vmv-tab-pane">
+                <h4>Transforming Empathy into Concrete Action</h4>
+                <p>
+                  To rescue, heal, rehabilitate, and advocate for every vulnerable animal through round-the-clock emergency medical response, lifetime sanctuary shelter, community feeding routes, humane education, and transformative adoption ecosystems.
+                </p>
+              </div>
+
+              <div id="pane-values" class="vmv-tab-pane">
+                <h4>Pillars of Our Compassionate Journey</h4>
+                <ul class="vmv-values-list">
+                  <li class="value-item">
+                    <div class="value-title">Unconditional Empathy</div>
+                    <div class="value-desc">Every sentient creature deserves our deepest respect and gentleness.</div>
+                  </li>
+                  <li class="value-item">
+                    <div class="value-title">Action-Driven Care</div>
+                    <div class="value-desc">Converting sympathy into real medical relief and daily sustenance.</div>
+                  </li>
+                  <li class="value-item">
+                    <div class="value-title">Community Synergy</div>
+                    <div class="value-desc">Empowering local youth and neighborhoods to be active guardians.</div>
+                  </li>
+                  <li class="value-item">
+                    <div class="value-title">100% Ethical Integrity</div>
+                    <div class="value-desc">Every resource is directed transparently toward animal welfare.</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Statistics Counters for Animals Rescued, Treated, and Fed -->
+        <div id="impactStatsBar" class="about-stats-bar">
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-ambulance"></i></div>
+            <div class="stat-number"><span class="counter-animate" data-target="14850">0</span>+</div>
+            <div class="stat-label">Animals Rescued & Sheltered</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-stethoscope"></i></div>
+            <div class="stat-number"><span class="counter-animate" data-target="28400">0</span>+</div>
+            <div class="stat-label">Veterinary Medical Treatments</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-bowl-food"></i></div>
+            <div class="stat-number"><span class="counter-animate" data-target="185000">0</span>+</div>
+            <div class="stat-label">Wholesome Meals Distributed</div>
+          </div>
+
+          <div class="stat-disclaimer">
+            * Sample demonstration figures displayed for presentation purposes until live foundation registry data is synchronized.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         OUR SERVICES – SIX INTERACTIVE SERVICE CARDS
+         ========================================================================== -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">What We Do</span>
+          <h2 class="section-title">Comprehensive Animal Welfare Programs</h2>
+          <p class="section-description">
+            From round-the-clock emergency rescue ambulances to specialized orthopedic surgeries, humane education, and lifelong sanctuary shelter, explore how we transform empathy into action every single day.
+          </p>
+        </div>
+
+        <div id="servicesGrid" class="services-grid">
+          <!-- Populated dynamically via js/app.js & js/data.js with 3D tilt effects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         MEET THE ANIMALS – INTERACTIVE ANIMAL WORLD
+         ========================================================================== -->
+    <section id="animals" class="animals-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Sanctuary Stories</span>
+          <h2 class="section-title">Every Soul Has a Story.</h2>
+          <p class="section-description">
+            Meet the resilient souls who found sanctuary, healing, and boundless love at Vruksh Foundation. Select a species below to inspect them in 3D and read their courageous journeys.
+          </p>
+        </div>
+
+        <!-- Animal Category Navigation Pills -->
+        <div id="animalCategoryNav" class="animal-category-nav">
+          <!-- Populated dynamically: Dogs, Cats, Cows, Goats, Deer, Rabbits, Birds, Wildlife -->
+        </div>
+
+        <!-- Interactive 3D Animal Showcase Stage -->
+        <div class="animal-showcase-stage">
+          <!-- Left: Dedicated 3D Animal Inspector Viewport -->
+          <div class="animal-3d-viewport-wrapper">
+            <canvas id="animal3DCanvas"></canvas>
+            <div class="viewport-3d-hint">
+              <i class="fas fa-arrows-spin"></i>
+              <span>Click & Drag to Rotate 3D Animal Model (360°)</span>
+            </div>
+          </div>
+
+          <!-- Right: Deep Animal Information, Challenges, How Vruksh Helps, & Profiles -->
+          <div class="animal-details-panel">
+            <div class="animal-species-header">
+              <h3 id="speciesTitle" class="animal-species-title">Dogs & Pups</h3>
+              <p id="speciesTagline" class="animal-species-tagline">Unbreakable spirits, boundless loyalty</p>
+            </div>
+
+            <p id="speciesOverview" class="animal-species-overview">
+              Indie dogs possess remarkable intelligence, immunity, and gentle loyalty, yet suffer high rates of vehicular trauma, dehydration, and prejudice. At Vruksh, they receive world-class trauma care, physical rehabilitation, and forever families.
+            </p>
+
+            <div class="animal-info-columns">
+              <div class="info-card challenges">
+                <h4><i class="fas fa-triangle-exclamation"></i> Common Challenges</h4>
+                <ul id="speciesChallengesList" class="info-list">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+
+              <div class="info-card solutions">
+                <h4><i class="fas fa-hand-holding-heart"></i> How Vruksh Helps</h4>
+                <ul id="speciesHelpsList" class="info-list">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+            </div>
+
+            <h4 class="rescued-profiles-subheading">Featured Sanctuary Residents</h4>
+            <div id="speciesProfilesGrid" class="profiles-grid">
+              <!-- Profile Cards dynamically inserted here -->
+            </div>
+
+            <div class="animal-action-buttons">
+              <a href="#participate" class="btn btn-gold">
+                <i class="fas fa-heart"></i>
+                <span>Sponsor a Sanctuary Resident</span>
+              </a>
+              <a href="#participate" class="btn btn-forest">
+                <i class="fas fa-home"></i>
+                <span>Inquire About Adoption</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         JOIN THE MOVEMENT – FOUR PARTICIPATION PATHWAYS
+         ========================================================================== -->
+    <section id="participate" class="participation-section">
+      <div class="container">
+        <div class="section-header" style="color: var(--color-ivory);">
+          <span class="section-subtitle" style="color: var(--color-gold);">Get Involved</span>
+          <h2 class="section-title" style="color: var(--color-ivory);">Join the Movement for Animal Welfare</h2>
+          <p class="section-description" style="color: var(--color-beige-light);">
+            Whether you offer your time as a volunteer, sponsor a nutritious meal, adopt an animal, or support our emergency hospital, your compassion creates immediate, life-saving impact.
+          </p>
+        </div>
+
+        <!-- 4 Participation Pathway Buttons -->
+        <div class="participation-tabs-nav">
+          <button class="pathway-card-btn active" data-pathway="volunteer">
+            <div class="pathway-icon"><i class="fas fa-hands-helping"></i></div>
+            <h4 class="pathway-title">Become a Volunteer</h4>
+            <p class="pathway-desc">Rescue assistance, shelter grooming, foster care, and awareness drives.</p>
+          </button>
+
+          <button class="pathway-card-btn" data-pathway="feed">
+            <div class="pathway-icon"><i class="fas fa-utensils"></i></div>
+            <h4 class="pathway-title">Feed an Animal</h4>
+            <p class="pathway-desc">Support daily food distribution drives for street dogs, cows, and birds.</p>
+          </button>
+
+          <button class="pathway-card-btn" data-pathway="sponsor">
+            <div class="pathway-icon"><i class="fas fa-heart"></i></div>
+            <h4 class="pathway-title">Sponsor an Animal</h4>
+            <p class="pathway-desc">Provide dedicated monthly food, medical care, and sanctuary.</p>
+          </button>
+
+          <button class="pathway-card-btn" data-pathway="donor">
+            <div class="pathway-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+            <h4 class="pathway-title">Become a Donor</h4>
+            <p class="pathway-desc">Fund trauma ambulances, surgical equipment, and rescue infrastructure.</p>
+          </button>
+        </div>
+
+        <!-- Functional Participation Enquiry Form -->
+        <div class="participation-form-container">
+          <div class="form-header">
+            <h3 id="formTitle">Join the Volunteer Squad</h3>
+            <p id="formSubtitle">Give your time, skills, and heart to protect and care for vulnerable animals.</p>
+          </div>
+
+          <form id="participationForm" class="vruksh-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="formName" class="form-label">Full Name *</label>
+                <input type="text" id="formName" class="form-control" placeholder="e.g. Priya Sharma" required>
+              </div>
+
+              <div class="form-group">
+                <label for="formEmail" class="form-label">Email Address *</label>
+                <input type="email" id="formEmail" class="form-control" placeholder="e.g. priya@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="formPhone" class="form-label">Phone / WhatsApp Number *</label>
+                <input type="tel" id="formPhone" class="form-control" placeholder="e.g. +91 98765 43210" required>
+              </div>
+
+              <div class="form-group">
+                <label for="formCity" class="form-label">City / Location *</label>
+                <input type="text" id="formCity" class="form-control" placeholder="e.g. Pune / Mumbai" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="formInterestSelect" class="form-label">Specific Area of Interest / Option *</label>
+              <select id="formInterestSelect" class="form-control" required>
+                <!-- Populated dynamically based on chosen pathway -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="formNotes" class="form-label">Additional Message / Availability / Notes</label>
+              <textarea id="formNotes" class="form-control" placeholder="Tell us about your background, weekend availability, or any specific animal you wish to support..."></textarea>
+            </div>
+
+            <div class="form-disclaimer-box">
+              <i class="fas fa-shield-alt"></i>
+              <span><strong>Official Transparency Commitment:</strong> This form registers your compassionate enquiry and pledge. We do not process direct electronic payments here, nor simulate financial transactions. A member of our welfare team will reach out with authentic documentation.</span>
+            </div>
+
+            <button type="submit" id="formSubmitBtn" class="btn btn-gold btn-form-submit">
+              <span>Register as a Volunteer Guardian</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <!-- Heartwarming Confirmation Screen (Shown after submit) -->
+          <div id="formSuccessCard" class="form-success-card">
+            <div class="success-icon-box">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <h3>Empathy Received Into Action</h3>
+            <div id="successMessageText" class="success-message">
+              Thank you for standing up for the voiceless! Our team has recorded your details and will get in touch shortly.
+            </div>
+            <button class="btn btn-forest" onclick="location.href='#pledgeTree'">
+              <i class="fas fa-leaf"></i>
+              <span>Hang a Leaf on the Tree of Compassion</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         OUR IMPACT – ANIMATED DASHBOARD
+         ========================================================================== -->
+    <section id="impact" class="impact-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Measuring Compassion</span>
+          <h2 class="section-title">Small Acts. Extraordinary Impact.</h2>
+          <p class="section-description">
+            Behind every number is a life granted safety, an open wound stitched with loving care, and a terrified heart restored to peace. Explore our cumulative milestones below (Sample Demonstration Data).
+          </p>
+        </div>
+
+        <!-- Animated Impact Cards Grid -->
+        <div class="impact-dashboard-grid">
+          <div class="impact-metric-card">
+            <div class="metric-icon-wrap"><i class="fas fa-ambulance"></i></div>
+            <div class="metric-number">14,850+</div>
+            <div class="metric-label">Animals Rescued from Critical Distress</div>
+          </div>
+
+          <div class="impact-metric-card">
+            <div class="metric-icon-wrap"><i class="fas fa-syringe"></i></div>
+            <div class="metric-number">28,400+</div>
+            <div class="metric-label">Surgeries & Medical Treatments</div>
+          </div>
+
+          <div class="impact-metric-card">
+            <div class="metric-icon-wrap"><i class="fas fa-bowl-rice"></i></div>
+            <div class="metric-number">185,000+</div>
+            <div class="metric-label">Nutritious Meals Distributed</div>
+          </div>
+
+          <div class="impact-metric-card">
+            <div class="metric-icon-wrap"><i class="fas fa-chalkboard-user"></i></div>
+            <div class="metric-number">350+</div>
+            <div class="metric-label">Humane Awareness Drives & Workshops</div>
+          </div>
+
+          <div class="impact-metric-card">
+            <div class="metric-icon-wrap"><i class="fas fa-people-group"></i></div>
+            <div class="metric-number">1,250+</div>
+            <div class="metric-label">Active Neighborhood Guardians & Volunteers</div>
+          </div>
+        </div>
+
+        <!-- Visual Analytics & Charts -->
+        <div class="impact-visual-analytics">
+          <!-- Species Distribution Breakdown -->
+          <div class="analytics-card">
+            <h4><i class="fas fa-chart-pie" style="color: var(--color-earth-green);"></i> Species Care Breakdown</h4>
+            <div id="speciesBarsList" class="species-bars-list">
+              <!-- Populated dynamically via js/app.js -->
+            </div>
+          </div>
+
+          <!-- Yearly Growth Timeline Bar Graphic -->
+          <div class="analytics-card">
+            <h4><i class="fas fa-chart-line" style="color: var(--color-gold);"></i> Rescue Milestones (2021 – 2026)</h4>
+            <div id="growthTimelineBars" class="growth-timeline-bars">
+              <!-- Populated dynamically via js/app.js -->
+            </div>
+            <div style="text-align: right; margin-top: 1rem; font-size: 0.78rem; color: var(--color-text-muted);">
+              * Demonstrative figures representative of annual operational growth.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         THE VRUKSH PLEDGE TREE (INTERACTIVE TREE OF COMPASSION)
+         ========================================================================== -->
+    <section id="pledgeTree" class="pledge-tree-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Community Compassion</span>
+          <h2 class="section-title">The Vruksh Tree of Compassion</h2>
+          <p class="section-description">
+            Add your personal promise of kindness to our digital living tree. Watch your leaf flutter onto the branches alongside hundreds of animal lovers standing united for the voiceless.
+          </p>
+        </div>
+
+        <div class="pledge-tree-container">
+          <!-- Left: Canvas Tree with Blooming Leaves -->
+          <div class="tree-canvas-wrapper">
+            <canvas id="treeCanvas"></canvas>
+          </div>
+
+          <!-- Right: Interactive Leaf Hang Form & Feed -->
+          <div class="pledge-form-box">
+            <h3>Hang Your Leaf of Kindness</h3>
+            <p>Every small pledge matters—whether offering water on your balcony or pledging never to support breeders.</p>
+
+            <form id="pledgeForm">
+              <div class="form-group" style="margin-bottom: 1rem;">
+                <label for="pledgeName" class="form-label">Your Name</label>
+                <input type="text" id="pledgeName" class="form-control" placeholder="e.g. Sunita Kulkarni" required>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 1.2rem;">
+                <label for="pledgeText" class="form-label">Your Animal Kindness Pledge</label>
+                <textarea id="pledgeText" class="form-control" style="min-height: 80px;" placeholder="I pledge to..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Choose Your Leaf Hue</label>
+                <div class="leaf-type-picker">
+                  <button type="button" class="leaf-type-btn active" data-color="#D9AC55">
+                    <i class="fas fa-leaf" style="color: #D9AC55;"></i> Golden Sunlight
+                  </button>
+                  <button type="button" class="leaf-type-btn" data-color="#173D2B">
+                    <i class="fas fa-leaf" style="color: #173D2B;"></i> Deep Emerald
+                  </button>
+                  <button type="button" class="leaf-type-btn" data-color="#8FAF87">
+                    <i class="fas fa-leaf" style="color: #8FAF87;"></i> Sage Peace
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-gold" style="width: 100%;">
+                <i class="fas fa-leaf"></i>
+                <span>Hang My Leaf on the Tree</span>
+              </button>
+            </form>
+
+            <div class="recent-pledges-ticker">
+              <h5 style="font-family: var(--font-heading); color: var(--color-forest-dark); margin-bottom: 0.8rem;">Recent Pledges:</h5>
+              <div id="recentPledgesFeed" style="display: flex; flex-direction: column; gap: 0.6rem;">
+                <div class="recent-pledge-card">
+                  <strong>Aarav Sharma</strong>: "I pledge to place a fresh terracotta water bowl outside my home every single day this summer."
+                </div>
+                <div class="recent-pledge-card">
+                  <strong>Priya Menon</strong>: "I pledge to adopt my next family dog from an animal shelter instead of buying from breeders."
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         TESTIMONIALS & FAQ
+         ========================================================================== -->
+    <section class="community-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Voices of Hope</span>
+          <h2 class="section-title">Words from Our Community</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              "When our community dog Bruno was struck on the highway, Vruksh's ambulance arrived in under 22 minutes. Their surgeons repaired his pelvis, and today he lives with radiant joy. They don't just treat animals—they honor their souls."
+            </p>
+            <div class="testimonial-author-box">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Dr. Ananya Deshmukh" class="author-avatar">
+              <div>
+                <div class="author-name">Dr. Ananya Deshmukh</div>
+                <div class="author-role">Veterinary Biologist & Sanctuary Supporter</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              "Adopting our indie pup Moti through Vruksh Foundation was the most respectful, transparent, and supportive adoption process imaginable. The post-adoption guidance team called weekly to ensure Moti settled in seamlessly."
+            </p>
+            <div class="testimonial-author-box">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Rajesh & Meera Kulkarni" class="author-avatar">
+              <div>
+                <div class="author-name">Rajesh & Meera Kulkarni</div>
+                <div class="author-role">Adoptive Parents, Mumbai</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              "As a daily feeder who feeds 40 street dogs, having Vruksh support us with grain bags, sterilization drives, and summer water bowls gave our entire neighborhood community the strength to keep fighting cruelty."
+            </p>
+            <div class="testimonial-author-box">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Sunita Verma" class="author-avatar">
+              <div>
+                <div class="author-name">Sunita Verma</div>
+                <div class="author-role">Community Feeder & Guardian</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 5rem; margin-bottom: 2.5rem;">
+          <span class="section-subtitle">Common Inquiries</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div id="faqAccordion" class="faq-accordion">
+          <!-- Populated dynamically via js/app.js & js/data.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="vruksh-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <div class="logo-leaf-icon"><i class="fas fa-seedling"></i></div>
+            <div class="logo-text">
+              <span class="brand-name">VRUKSH FOUNDATION</span>
+              <span class="brand-tagline">Empathy Into Action</span>
+            </div>
+          </div>
+          <p>
+            An ethical, non-profit animal welfare sanctuary and hospital initiative dedicated to emergency rescue, humane medical rehabilitation, and protecting the sacred bond between humanity and the natural world.
+          </p>
+          <div class="footer-social-links">
+            <a href="#" class="social-circle-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-circle-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-circle-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-circle-btn" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="#about">About Vruksh</a></li>
+            <li><a href="#services">Our Six Services</a></li>
+            <li><a href="#animals">Meet the Animals</a></li>
+            <li><a href="#participate">Volunteer Registration</a></li>
+            <li><a href="#impact">Impact Dashboard</a></li>
+            <li><a href="#pledgeTree">Compassion Tree</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Animal Care</h4>
+          <ul class="footer-links-list">
+            <li><a href="#services">Trauma Ambulance</a></li>
+            <li><a href="#services">Gaushala Pastures</a></li>
+            <li><a href="#services">Avian Aviary Hospital</a></li>
+            <li><a href="#services">Indie Dog Adoption</a></li>
+            <li><a href="#services">Spay / Neuter (ABC)</a></li>
+            <li><a href="#services">Humane School Clubs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Emergency Dispatch</h4>
+          <p style="font-size: 0.88rem; color: var(--color-beige-light);">
+            Sanctuary & Trauma Hospital:<br>
+            Green Haven Sanctuary, Western Ghats Eco-Corridor, Pune - 412206
+          </p>
+          <div class="emergency-contact-box">
+            <small style="text-transform: uppercase; letter-spacing: 0.08em; color: #ff7675; font-weight: 700;">24/7 Rescue Hotline</small>
+            <span class="emergency-phone">+91 98200 45678</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Vruksh Foundation. Registered Non-Profit Animal Welfare Society under Indian Trust Act & AWBI Guidelines.</div>
+        <div>Empathy Into Action • All Lives Matter</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODALS
+       ========================================================================== -->
+
+  <!-- 1. Service Deep-Dive Detail Modal -->
+  <div id="serviceModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      <div class="modal-body">
+        <h3 id="modalServiceTitle" style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--color-forest-dark); margin-bottom: 0.3rem;">Service Title</h3>
+        <p id="modalServiceTagline" style="font-style: italic; color: var(--color-earth-green); margin-bottom: 1rem; font-weight: 600;">Service Tagline</p>
+        <div id="modalServiceStats" style="background: rgba(217, 172, 85, 0.2); padding: 0.6rem 1rem; border-radius: var(--radius-sm); font-weight: 700; color: var(--color-forest-dark); margin-bottom: 1.2rem; display: inline-block;"></div>
+        <p id="modalServiceOverview" style="font-size: 0.98rem; line-height: 1.7; color: var(--color-text-dark); margin-bottom: 1.5rem;"></p>
+
+        <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--color-forest-dark); margin-bottom: 0.8rem;">Core Operational Features:</h4>
+        <ul id="modalServiceFeatures" style="list-style: none; margin-bottom: 1.8rem; display: flex; flex-direction: column; gap: 0.6rem;"></ul>
+
+        <div style="background: var(--color-ivory); border-left: 3px solid var(--color-forest-dark); padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem;">
+          <strong style="color: var(--color-forest-dark);">How You Can Make a Difference:</strong>
+          <p id="modalServiceActionText" style="font-size: 0.92rem; color: var(--color-text-muted); margin-top: 0.2rem;"></p>
+        </div>
+
+        <a href="#participate" class="btn btn-gold" onclick="document.getElementById('serviceModal').classList.remove('active')">
+          <i class="fas fa-hand-holding-heart"></i>
+          <span>Support This Program</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Emergency 24/7 SOS Rescue Modal -->
+  <div id="emergencySOSModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <div style="width: 60px; height: 60px; background: #c0392b; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 0.8rem;">
+            <i class="fas fa-ambulance"></i>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.8rem; color: #c0392b;">24/7 Animal Emergency Dispatch</h3>
+          <p style="color: var(--color-text-muted); font-size: 0.92rem;">Direct Helpline: <strong style="color: var(--color-forest-dark);">+91 98200 45678</strong></p>
+        </div>
+
+        <form id="emergencyReportForm" class="vruksh-form">
+          <div class="form-group">
+            <label for="emergencyLocation" class="form-label">Exact Location / Landmark *</label>
+            <input type="text" id="emergencyLocation" class="form-control" placeholder="e.g. Near Baner Bridge, Western Bypass, Pune" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="emergencyAnimalType" class="form-label">Animal Type *</label>
+              <select id="emergencyAnimalType" class="form-control">
+                <option value="Dog / Puppy">Dog / Puppy</option>
+                <option value="Cow / Calf / Bull">Cow / Calf / Bull</option>
+                <option value="Cat / Kitten">Cat / Kitten</option>
+                <option value="Bird / Raptor">Bird / Raptor</option>
+                <option value="Wild Animal / Deer / Snake">Wild Animal / Deer / Snake</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="emergencyCallerPhone" class="form-label">Your Phone Number *</label>
+              <input type="tel" id="emergencyCallerPhone" class="form-control" placeholder="So our driver can reach you" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="emergencyCondition" class="form-label">Observed Condition / Injuries</label>
+            <textarea id="emergencyCondition" class="form-control" style="min-height: 70px;" placeholder="e.g. Hit by vehicle, bleeding left leg, unable to stand..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="background: linear-gradient(135deg, #c0392b, #962d22); color: #fff;">
+            <i class="fas fa-bell"></i>
+            <span>Dispatch Rescue Ambulance</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Emergency SOS Button -->
+  <button class="floating-sos-btn btn-sos-trigger" title="Report Injured Animal">
+    <i class="fas fa-ambulance"></i>
+    <span>Emergency Rescue (24/7)</span>
+  </button>
+
+  <!-- External CDNs: Three.js and OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/audio-ambience.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
